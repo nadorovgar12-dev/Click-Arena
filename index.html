@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Click Arena</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ==================== BACKGROUND PARTICLES (decorative) ==================== -->
+    <canvas id="bgCanvas"></canvas>
+
+    <!-- ==================== MAIN CONTAINER ==================== -->
+    <div id="app">
+
+        <!-- ========== MAIN MENU SCREEN ========== -->
+        <section id="menuScreen" class="screen active">
+            <div class="menu-content">
+                <!-- Logo / Title -->
+                <div class="logo-container">
+                    <h1 class="game-title">
+                        <span class="title-click">CLICK</span>
+                        <span class="title-arena">ARENA</span>
+                    </h1>
+                    <div class="title-underline"></div>
+                    <p class="subtitle">The Ultimate Click Race</p>
+                </div>
+
+                <!-- Username Input -->
+                <div class="input-group">
+                    <label for="usernameInput" class="input-label">CHOOSE YOUR NAME</label>
+                    <input
+                        type="text"
+                        id="usernameInput"
+                        class="game-input"
+                        placeholder="Enter username..."
+                        maxlength="16"
+                        autocomplete="off"
+                    />
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="menu-buttons">
+                    <button id="createRoomBtn" class="btn btn-primary btn-glow">
+                        <span class="btn-icon">⚔️</span> CREATE ROOM
+                    </button>
+
+                    <div class="join-section">
+                        <input
+                            type="text"
+                            id="roomCodeInput"
+                            class="game-input room-code-input"
+                            placeholder="Room code..."
+                            maxlength="6"
+                            autocomplete="off"
+                        />
+                        <button id="joinRoomBtn" class="btn btn-secondary">
+                            <span class="btn-icon">🚪</span> JOIN ROOM
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Info Footer -->
+                <p class="menu-footer">Auto clickers allowed • Fastest clicker wins</p>
+            </div>
+        </section>
+
+        <!-- ========== ROOM LOBBY SCREEN ========== -->
+        <section id="lobbyScreen" class="screen">
+            <div class="lobby-content">
+                <h2 class="lobby-title">LOBBY</h2>
+
+                <!-- Room Code Display -->
+                <div class="room-code-display">
+                    <span class="room-code-label">ROOM CODE</span>
+                    <span id="lobbyRoomCode" class="room-code-value">------</span>
+                </div>
+
+                <!-- Player List -->
+                <div class="player-list-container">
+                    <h3 class="player-list-title">PLAYERS</h3>
+                    <ul id="playerList" class="player-list">
+                        <!-- Dynamically filled -->
+                    </ul>
+                </div>
+
+                <!-- Lobby Actions -->
+                <div class="lobby-actions">
+                    <button id="startGameBtn" class="btn btn-primary btn-glow" style="display:none;">
+                        ⚡ START GAME
+                    </button>
+                    <p id="lobbyWaitingMsg" class="waiting-msg">Waiting for host to start...</p>
+                    <button id="leaveLobbyBtn" class="btn btn-outline">← LEAVE ROOM</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== GAME SCREEN ========== -->
+        <section id="gameScreen" class="screen">
+            <!-- Top HUD -->
+            <div class="game-hud">
+                <div class="hud-timer">
+                    <span class="hud-label">TIME</span>
+                    <span id="gameTimer" class="hud-value">10.0</span>
+                </div>
+                <div class="hud-score">
+                    <span class="hud-label">YOUR CLICKS</span>
+                    <span id="gameYourScore" class="hud-value">0</span>
+                </div>
+                <div class="hud-cps">
+                    <span class="hud-label">CPS</span>
+                    <span id="gameCPS" class="hud-value">0.0</span>
+                </div>
+            </div>
+
+            <!-- Game Canvas Area -->
+            <div class="game-canvas-wrapper">
+                <canvas id="gameCanvas"></canvas>
+                <!-- Click target overlay (the big clickable button) -->
+                <div id="clickTarget" class="click-target">
+                    <div class="target-inner">
+                        <span class="target-text">CLICK!</span>
+                    </div>
+                </div>
+                <!-- Click feedback ripple container -->
+                <div id="rippleContainer" class="ripple-container"></div>
+            </div>
+
+            <!-- Live Leaderboard -->
+            <div class="game-leaderboard" id="gameLeaderboard">
+                <!-- Dynamically filled -->
+            </div>
+
+            <!-- Countdown overlay -->
+            <div id="countdownOverlay" class="countdown-overlay">
+                <span id="countdownNumber" class="countdown-number">3</span>
+            </div>
+        </section>
+
+        <!-- ========== END SCREEN ========== -->
+        <section id="endScreen" class="screen">
+            <div class="end-content">
+                <h2 class="end-title">RACE OVER!</h2>
+
+                <!-- Winner Announcement -->
+                <div id="winnerDisplay" class="winner-display">
+                    <span class="winner-crown">👑</span>
+                    <span id="winnerName" class="winner-name">Player</span>
+                    <span class="winner-clicks" id="winnerClicks">0 clicks</span>
+                </div>
+
+                <!-- Final Rankings -->
+                <div class="rankings-container">
+                    <h3 class="rankings-title">FINAL RANKINGS</h3>
+                    <ol id="finalRankings" class="rankings-list">
+                        <!-- Dynamically filled -->
+                    </ol>
+                </div>
+
+                <!-- End Actions -->
+                <div class="end-actions">
+                    <button id="rematchBtn" class="btn btn-primary btn-glow" style="display:none;">
+                        🔄 REMATCH
+                    </button>
+                    <button id="backToLobbyBtn" class="btn btn-secondary">
+                        🏠 BACK TO LOBBY
+                    </button>
+                    <button id="backToMenuBtn" class="btn btn-outline">
+                        ← MAIN MENU
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== TOAST / NOTIFICATION CONTAINER ========== -->
+        <div id="toastContainer" class="toast-container"></div>
+
+    </div>
+
+    <!-- ==================== SCRIPTS ==================== -->
+    <!-- Socket.IO client (loaded from CDN for convenience) -->
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <!-- Game client logic -->
+    <script src="script.js"></script>
+</body>
+</html>
